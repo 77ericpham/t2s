@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc tiếng Việt</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Đọc tiếng Việt</h1>
+  <ul id="engines" aria-label="Trạng thái mô hình" aria-live="polite"></ul>
+</header>
+
+<main>
+  <section class="compose" aria-labelledby="compose-title">
+    <h2 id="compose-title" class="sr">Soạn văn bản</h2>
+    <form id="speak">
+      <label for="text">Văn bản cần đọc</label>
+      <textarea id="text" rows="9" placeholder="Dán hoặc gõ văn bản vào đây"></textarea>
+      <p class="hint" id="count"></p>
+
+      <fieldset class="modes">
+        <legend>Mô hình</legend>
+        <label><input type="radio" name="mode" value="zerotts" checked><span>ZeroTTS</span></label>
+        <label><input type="radio" name="mode" value="vieneu"><span>VieNeu</span></label>
+        <label><input type="radio" name="mode" value="both"><span>So sánh cả hai</span></label>
+      </fieldset>
+
+      <div class="selects">
+        <label data-engine="zerotts">Giọng ZeroTTS<select id="voice-zerotts"></select></label>
+        <label data-engine="vieneu" hidden>Giọng VieNeu<select id="voice-vieneu"></select></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="go">Đọc văn bản</button>
+        <button type="button" id="stop" hidden>Dừng</button>
+        <p id="speak-error" class="error" role="alert"></p>
+      </div>
+    </form>
+
+    <h2 id="results-title" hidden>Bản đọc</h2>
+    <ol id="results" aria-labelledby="results-title"></ol>
+  </section>
+
+  <aside aria-labelledby="voices-title">
+    <h2 id="voices-title">Giọng của tôi</h2>
+    <ul id="voices"></ul>
+
+    <form id="clone">
+      <h3>Thêm giọng mới</h3>
+      <p class="hint">Ghi 10–30 giây ở nơi yên tĩnh, nói tự nhiên. Có thể đọc đoạn này:</p>
+      <blockquote>Sáng nay trời se lạnh, tôi pha một ấm trà rồi ngồi bên cửa sổ nhìn phố xá dần đông lên. Có những ngày chẳng cần đi đâu xa, chỉ nghe tiếng chim và tiếng rao quen thuộc là đã thấy lòng nhẹ nhõm.</blockquote>
+
+      <div class="record">
+        <button type="button" id="record">Ghi âm</button>
+        <label class="file">Chọn file<input type="file" id="file" accept="audio/*,video/webm,video/mp4"></label>
+        <output id="timer"></output>
+      </div>
+      <audio id="preview" controls hidden></audio>
+
+      <label for="name">Tên giọng</label>
+      <input id="name" maxlength="60" required autocomplete="off">
+      <label class="check"><input type="checkbox" required> Đây là giọng của tôi, hoặc tôi được chủ giọng cho phép.</label>
+      <button type="submit" class="primary" id="save" disabled>Lưu giọng</button>
+      <p id="clone-error" class="error" role="alert"></p>
+    </form>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

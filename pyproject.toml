@@ -1,0 +1,18 @@
+[project]
+name = "t2s"
+version = "0.1.0"
+description = "Web app đọc tiếng Việt với ZeroTTS và VieNeu-TTS, có nhân bản giọng"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "zerotts[torch]>=0.3.0",
+    "vieneu[cuda]>=3.9.2",
+    "transformers==4.57.6", # bản VieNeu khuyến nghị cho GPU
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "numpy",
+    "numba>=0.61", # tránh bản cũ không hỗ trợ Python 3.11 (qua librosa)
+]
+
+[tool.uv]
+package = false
